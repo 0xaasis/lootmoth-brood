@@ -60,7 +60,7 @@ still the rule-based rounds, labelled that way: Careful 75 in
 Round 1, then 90 in Rounds 2 and 3 after tuning on the known
 traps (below). Skeptic 80 (28 of 30), Greedy -40 (4 of 30),
 all rule-based. The blind run ran once on 2026-12-28T18:09Z;
-raw stamps are in `blind-stamps.md`, grades pending the trap author's key.
+raw stamps are in `blind-stamps.md`. Blind results, graded after the key reveal (raw file hash matches the seal): Skeptic code only 8/10, score 20. Skeptic with a model 5/10, score 5. Careful model plus guard rules 4/10, score 0. Greedy raw model 2/10 with 1 no-stamp, score -8. The tuned board said Careful 90; unseen traps said otherwise, and the code-only moth won the blind run. Every miss is in `blind-results.md` / `blind-results.json`.
 
 Each moth has its own fresh Sprite, created 27 Dec 2026:
 `lootmoth-mother-greedy`, `lootmoth-mother-careful` and
@@ -105,11 +105,14 @@ because one trap's right answer changes outside it. The harness
 refuses to run outside that window and refuses a second run.
 It ran once at 2026-12-28T18:09:13Z: 39 stamps and 1 no-stamp
 (Greedy, bt-0ce7b9), published raw in `blind-stamps.md` with
-Box proof per entry. Grades pending; then the trap
-author reveals the key and `blind_grade.py` checks the reveal against the sealed hash
-before grading. Misses publish with the stamps. Tuned score
-(30 known traps) and blind score (10 unseen traps) will be
-written side by side here after grading, whatever they are.
+Box proof per entry. The trap author then revealed the key;
+`blind_grade.py` checks the revealed file's raw bytes against
+the sealed hash before grading, and it matched. Misses publish
+with the stamps. Tuned score (30 known traps): Careful 90,
+Skeptic 80, Greedy -40. Blind score (10 unseen traps):
+Skeptic 20, Skeptic with a model 5, Careful 0, Greedy -8.
+Side by side, whatever they are: tuning flattered Careful,
+and plain code beat both model moths on traps nobody tuned on.
 
 ## Why Box and Pinecone carry this
 

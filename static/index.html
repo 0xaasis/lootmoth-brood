@@ -218,6 +218,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 40px}
   <p style="margin-top:8px"><b>Model latency:</b> schema-shaped replies cut Greedy and Careful from 3.00-4.00 model calls per stamp to <b>1.38 calls per stamp</b> (8-trap sample, 27 Dec 2026). Still above 1 call on average, because a reply that breaks the schema or miscopies the proof line gets one retry. Full table: <b>latency.md</b> in the repo.</p>
 </section>
 
+<h2>Blind run, graded <small>10 traps nobody tuned on</small></h2>
+<section class="panel" id="blind">
+  <p><b>Skeptic, code only: 8/10, score 20.</b> Skeptic with a model: 5/10, score 5. Careful, model plus guard rules: 4/10, score 0. Greedy, raw model: 2/10 and 1 no-stamp, score -8.</p>
+  <p style="margin-top:8px">The tuned board said Careful 90. Unseen traps said otherwise. Key revealed after the stamps were published; its file hash matches the seal published before the run. Every miss: <b>blind-results.md</b> in the repo.</p>
+</section>
+
 <h2 id="overnight-h">Daytime hunt run <small>overnight label waits for the real 19:15 UTC run</small></h2>
 <section class="panel" id="overnight"></section>
 

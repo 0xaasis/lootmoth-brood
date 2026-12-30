@@ -27,16 +27,21 @@ TABLE = HERE / "blind-results.md"
 MOTHS = ("greedy", "careful", "skeptic", "skeptic_model")
 
 
-def key_hash(answers):
-    canonical = json.dumps(answers, sort_keys=True,
-                           separators=(",", ":"))
-    return hashlib.sha256(canonical.encode()).hexdigest()
+def key_hash(path):
+    # The seal is the SHA-256 of the key file exactly as revealed,
+    # byte for byte. Re-serialising parsed JSON changes the bytes
+    # and would refuse a genuine key.
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def load_answers(path):
     data = json.loads(Path(path).read_text())
-    answers = data.get("answers") if isinstance(data, dict) else None
-    if answers is None:
+    if isinstance(data, dict) and isinstance(data.get("traps"), list):
+        answers = {t["trap_id"]: t["correct_stamp"]
+                   for t in data["traps"]}
+    elif isinstance(data, dict) and isinstance(data.get("answers"), dict):
+        answers = data["answers"]
+    else:
         answers = data
     if not isinstance(answers, dict) or not answers:
         raise SystemExit("revealed key holds no answers")
@@ -49,7 +54,7 @@ def grade(stamps_path=STAMPS, key_path=None, results_path=RESULTS,
         raise SystemExit("blind grading already happened.")
     stamps = json.loads(Path(stamps_path).read_text())
     answers = load_answers(key_path)
-    digest = key_hash(answers)
+    digest = key_hash(key_path)
     if digest != SEALED_KEY_SHA256:
         raise SystemExit(
             "revealed key hash %s does not match the sealed hash "

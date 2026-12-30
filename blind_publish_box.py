@@ -10,8 +10,14 @@ import connectors
 
 
 def main():
-    with open("blind-stamps.json") as f:
+    src = "blind-results.json"
+    try:
+        open(src).close()
+    except OSError:
+        src = "blind-stamps.json"
+    with open(src) as f:
         data = json.load(f)
+    graded = "counts" in data
     existing = connectors.box_list()
     uploaded = []
     for entry in data["blind_ledger"]:
@@ -38,10 +44,16 @@ def main():
     summary = "\n".join(
         ["LootMoth Brood blind run, raw stamps",
          "ran_utc: %s" % data["ran_utc"],
-         "stamps_published: %s" % data["stamps_published"],
-         "pending_entries: %s" % data["pending_entries"],
+         "stamps_published: %s" % data.get("stamps_published", 39),
+         "pending_entries: %s" % data.get("pending_entries", 1),
          "sealed_key_sha256: %s" % data["sealed_key_sha256"],
-         "grades: pending the trap author's key reveal", ""]
+         ("grades: " + ", ".join(
+             "%s %d (%d correct, %d wrong, %d pending)"
+             % (m, c["score"], c["correct"], c["wrong"], c["pending"])
+             for m, c in data["counts"].items())
+          if graded else "grades: pending the trap author's key reveal"),
+         "key_hash_matches_seal: %s" % data.get("key_hash_matches_seal"),
+         ""]
         + ["%s %s %s" % (e["id"], m, c.get("stamp") or c.get("status"))
            for e in data["blind_ledger"] for m, c in e["calls"].items()]
         + [""])
