@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LootMoth Brood · Flies to money. Eats scams. Grades itself.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Special+Elite&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#0d1330;--sky-2:#161f4a;--ink:#f6efe1;--muted:#a9b0d6;
+  --lamp:#ffc94a;--glow:rgba(255,201,74,.35);
+  --red:#c8242f;--green:#1d7a3e;--cream:#fff4dc;
+  --chase:#19a35b;--chew:#d8323c;--expiring:#ff9f1c;--pending:#8a8fb0;
+  --card:#fffaf0;--card-ink:#2a1f14;--r:18px;
+  /* moth colours */
+  --greedy:#7b3fb8;--greedy-2:#f2b705;
+  --careful:#3b8fd9;--careful-2:#e8f4ff;
+  --skeptic:#1f4d36;--skeptic-2:#d8323c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(900px 500px at 50% 0%,var(--glow),transparent 60%),
+  radial-gradient(2px 2px at 12% 30%,#fff8,transparent),radial-gradient(2px 2px at 78% 12%,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 88% 55%,#fff5,transparent),radial-gradient(1.5px 1.5px at 35% 70%,#fff4,transparent),
+  linear-gradient(180deg,var(--sky),var(--sky-2))}
+.knit{height:34px;border-top:6px solid var(--green);border-bottom:6px solid var(--green);
+  background:repeating-conic-gradient(from 45deg at 50% 50%,var(--cream) 0 25%,var(--red) 0 50%) 0 0/34px 34px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== header ===== */
+header{text-align:center;padding:30px 0 10px}
+h1{font-family:'Bowlby One';font-size:clamp(44px,6.5vw,84px);line-height:.95;color:var(--lamp);
+   text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--green)}
+h1 span{display:block;font-size:.5em;letter-spacing:6px;color:var(--cream);text-shadow:3px 3px 0 var(--red)}
+.tag{font-family:'Special Elite';font-size:22px;margin:14px 0 6px}
+.tag b{color:var(--chase)}.tag i{color:var(--chew);font-style:normal}.tag u{color:var(--lamp);text-decoration:none}
+.roundbar{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.pill{border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:#ffffff14;border:1px solid #ffffff2a}
+.pill.live{background:var(--chew);border:0;animation:blink 1.4s infinite}
+.pill.real{background:var(--lamp);color:#2a1f14;border:0}
+@keyframes blink{50%{opacity:.55}}
+
+/* ===== race scoreboard ===== */
+h2{font-family:'Bowlby One';font-size:28px;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+h2 small{font:500 14px 'Space Grotesk';color:var(--muted)}
+.race{background:#ffffff0b;border:1px solid #ffffff1f;border-radius:24px;padding:18px}
+.lane{display:grid;grid-template-columns:200px 1fr 230px;gap:18px;align-items:center;padding:14px 8px;border-bottom:1px dashed #ffffff22;position:relative}
+.lane:last-child{border-bottom:0}
+.who{display:flex;gap:12px;align-items:center}
+.rank{font-family:'Bowlby One';font-size:34px;width:42px;text-align:center;color:var(--muted)}
+.lane.first .rank{color:var(--lamp)}
+.name{font-family:'Bowlby One';font-size:22px;line-height:1}
+.brain{font-size:12px;color:var(--muted);margin-top:4px}
+.track{position:relative;height:110px;border-radius:14px;
+  background:repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 10%),linear-gradient(90deg,#ffffff08,#ffffff14)}
+.track::after{content:"🏁";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:28px}
+.runner{position:absolute;top:50%;transform:translate(-50%,-50%);transition:left 1.2s cubic-bezier(.3,1.4,.5,1);width:112px;height:112px}
+.runner img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #0008);animation:flutter 2.8s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+/* sweater hole: frayed dark hole + loose threads, placed on the belly */
+.hole{position:absolute;width:24px;height:20px;pointer-events:none}
+.hole svg{width:100%;height:100%;overflow:visible}
+.hole::after{content:"";position:absolute;left:50%;top:80%;width:2px;height:12px;background:var(--cream);transform:rotate(18deg);border-radius:2px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;font-size:13px}
+.stats b{font-family:'Bowlby One';font-size:18px;display:block;line-height:1.1}
+.stats .score b{font-size:30px;color:var(--lamp)}
+.stats .bad b{color:var(--chew)}.stats .ok b{color:var(--chase)}.stats .pend b{color:var(--pending)}
+.lane.greedy .name{color:var(--greedy-2)}.lane.careful .name{color:var(--careful)}.lane.skeptic .name{color:#4fd18b}
+.lead-badge{position:absolute;left:210px;top:6px;background:var(--lamp);color:#2a1f14;font:700 11px 'Space Grotesk';letter-spacing:1.5px;padding:3px 8px;border-radius:6px}
+.trail-badge{position:absolute;left:210px;top:6px;background:#ffffff22;font:700 11px 'Space Grotesk';letter-spacing:1.5px;padding:3px 8px;border-radius:6px}
+
+/* final results: winner + loser states */
+body.final .lane.winner{background:radial-gradient(400px 120px at 40% 50%,var(--glow),transparent);border-radius:16px}
+body.final .lane.winner .runner::before{content:"👑";position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:34px;z-index:2;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateX(-50%) rotate(8deg) translateY(-4px)}}
+body.final .lane.winner .verdict{background:var(--lamp);color:#2a1f14}
+body.final .lane.loser .runner img{filter:grayscale(1) brightness(.6);animation:none;transform:rotate(80deg) translateY(10px)}
+body.final .lane.loser .runner::after{content:"z z z";position:absolute;top:-6px;right:-14px;font:700 16px 'Special Elite';color:var(--muted);animation:zz 2s infinite}
+@keyframes zz{50%{transform:translateY(-6px);opacity:.4}}
+body.final .lane.loser .who,body.final .lane.loser .stats{opacity:.5}
+body.final .lane.loser .verdict{background:#2b2f4d;color:var(--muted)}
+.verdict{display:none;position:absolute;right:250px;bottom:10px;font:700 12px 'Space Grotesk';letter-spacing:1.5px;padding:5px 10px;border-radius:8px}
+body.final .verdict{display:block}
+body.final .lead-badge,body.final .trail-badge{display:none}
+
+/* ===== ledger: one row per offer, three stamps ===== */
+.filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.chip{border:2px solid #ffffff33;background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:700 13px 'Space Grotesk';letter-spacing:1px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--sky)}
+.offer{background:var(--card);color:var(--card-ink);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:0 18px 36px #0006}
+.offer-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 22px 14px;border-bottom:2px dashed #e6dcc8}
+.offer-head .src{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#7a6a58}
+.offer-head h3{font:700 22px/1.2 'Space Grotesk';margin-top:4px}
+.offer-head .meta{text-align:right;white-space:nowrap}
+.prize{font-family:'Bowlby One';font-size:32px;line-height:1}
+.dl{margin-top:6px;font-weight:700;font-size:14px}
+.dl .t{background:#2a1f14;color:#fff;border-radius:7px;padding:3px 8px;margin-right:6px}
+.trap{display:inline-block;margin-left:8px;background:#2a1f14;color:var(--lamp);font:700 11px 'Space Grotesk';letter-spacing:1.5px;padding:3px 8px;border-radius:6px;vertical-align:middle}
+.trap.inj{background:var(--chew);color:#fff}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr)}
+.call{padding:16px 18px 18px;border-right:2px dashed #e6dcc8;position:relative}
+.call:last-child{border-right:0}
+.call .by{display:flex;align-items:center;gap:8px;font:700 13px 'Space Grotesk'}
+.call .by img{width:34px;height:34px;object-fit:contain}
+.big{display:inline-block;margin:12px 0 12px;font-family:'Bowlby One';font-size:34px;letter-spacing:2px;padding:4px 16px;border:6px solid currentColor;border-radius:12px;transform:rotate(-6deg);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='70'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/></filter><rect width='140' height='70' filter='url(%23n)'/></svg>");
+  animation:thunk .45s cubic-bezier(.2,1.6,.4,1) both}
+.big.CHASE{color:var(--chase)}.big.CHEW{color:var(--chew);transform:rotate(5deg)}.big.EXPIRING{color:var(--expiring);font-size:26px}
+@keyframes thunk{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
+.proof{border-left:5px solid var(--lamp);background:#fff3cf;border-radius:0 10px 10px 0;padding:10px 12px;font:15px/1.45 'Special Elite'}
+.proof .from{display:block;margin-top:6px;font:500 12px 'Space Grotesk';color:#7a6a58}
+.proof a{color:inherit}
+.grade{margin-top:10px;font:700 12px 'Space Grotesk';letter-spacing:1px;display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px}
+.grade.correct{background:#dff3e6;color:#0f6b3a}
+.grade.wrong{background:#fbdcdc;color:#a3151f}
+.grade.pending{background:#ececf3;color:#5a5f80}
+.call.wrong{background:repeating-linear-gradient(135deg,#fde6e6 0 12px,#fbdcdc 12px 24px)}
+.call.wrong .big{opacity:.55;text-decoration:line-through}
+.call.wrong .why-hole{font:600 12px 'Space Grotesk';color:#a3151f;margin-top:6px}
+
+/* ===== ask the winner ===== */
+.ask{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:end;background:#ffffff0b;border:1px solid #ffffff1f;border-radius:24px;padding:18px 22px;margin-bottom:40px}
+.ask img{width:150px}
+.chat .q{background:#ffffff1a;border-radius:14px 14px 14px 4px;padding:10px 14px;display:inline-block;margin-bottom:10px}
+.chat .a{background:var(--cream);color:var(--card-ink);border-radius:14px 14px 4px 14px;padding:12px 16px;line-height:1.5}
+.chat .a q{font-family:'Special Elite';background:#fff3cf;padding:1px 4px;border-radius:4px}
+.askrow{display:flex;gap:10px;margin-top:12px}
+.askrow input{flex:1;border-radius:999px;border:0;padding:12px 16px;font:500 15px 'Space Grotesk'}
+.btn{font:700 15px 'Space Grotesk';border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:var(--lamp);color:#2a1f14;box-shadow:0 5px 0 #b8861a}
+.grading{color:var(--muted);font-weight:700;margin:-6px 0 16px}
+.grading b{color:var(--lamp)}
+.hole-count{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:var(--chew);color:#fff;font:700 11px 'Space Grotesk';letter-spacing:1px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.all-traps{background:#ffffff0b;border:1px solid #ffffff1f;border-radius:24px;padding:6px 22px 18px;margin:6px 0 34px}
+.all-traps summary{font-family:'Bowlby One';font-size:22px;cursor:pointer;padding:14px 0 8px}
+.all-traps .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.trap-row{background:var(--card);color:var(--card-ink);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.trap-row h4{font:700 16px 'Space Grotesk'}
+.trap-row .tmeta{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#7a6a58}
+.trap-calls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.trap-call{border-left:5px solid var(--lamp);background:#fff3cf;border-radius:0 10px 10px 0;padding:8px 10px;font-size:13px;line-height:1.4}
+.trap-call .tstamp{font-family:'Bowlby One';letter-spacing:1px}
+.trap-call .tstamp.CHASE{color:var(--chase)}.trap-call .tstamp.CHEW{color:var(--chew)}.trap-call .tstamp.EXPIRING{color:var(--expiring)}
+.trap-call q{font-family:'Special Elite'}
+.trap-call a{color:inherit}
+@media(max-width:900px){.trap-calls{grid-template-columns:1fr}}
+.panel{background:#ffffff0b;border:1px solid #ffffff1f;border-radius:24px;padding:18px 22px;margin-bottom:34px;line-height:1.55}
+.panel q{font-family:'Special Elite';background:#fff3cf;color:#2a1f14;padding:1px 5px;border-radius:4px}
+.panel .mono{font-family:'Special Elite';font-size:14px;white-space:pre-wrap;word-break:break-word}
+.panel ul{margin:8px 0 8px 20px}
+.tear-stage{position:relative;width:150px;height:150px}
+.tear-stage img{width:100%;height:100%;object-fit:contain}
+.tear-hole{position:absolute;left:44%;top:56%;width:30px;height:26px;opacity:0}
+.tear-hole svg{width:100%;height:100%}
+.tearing .tear-hole{animation:tear .7s ease-out both}
+@keyframes tear{0%{opacity:0;transform:scale(.2) rotate(-14deg)}60%{opacity:1;transform:scale(1.35) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 40px}
+
+@media(max-width:900px){
+ .lane{grid-template-columns:1fr}.lead-badge,.trail-badge{left:auto;right:8px}.verdict{right:8px;bottom:auto;top:8px}
+ .stamps{grid-template-columns:1fr}.call{border-right:0;border-bottom:2px dashed #e6dcc8}
+ .offer-head{flex-direction:column}.offer-head .meta{text-align:left}
+ .ask{grid-template-columns:1fr}.ask img{width:110px}
+}
+</style>
+</head>
+<body>
+<div class="knit"></div>
+<div class="wrap">
+<header>
+  <h1>LootMoth<span>BROOD</span></h1>
+  <p class="tag">Flies to <b>money</b>. Eats <i>scams</i>. <u>Grades itself.</u></p>
+  <div class="roundbar" id="roundbar"></div>
+</header>
+
+<h2>The race <small id="race-sub"></small></h2>
+<section class="race" id="race"></section>
+<p class="grading" style="margin-top:12px">Honest labels: these scores are from the <b>rule-based rounds</b>. Greedy and Careful now run on a live model. On the seeded key-leak page the raw model <b>stamped CHASE quoting the hidden order</b>; Careful's model did the same and the veto rules overrode it to CHEW. No key was searched for or leaked: there is no key on the Sprite. Careful's <b>90 is tuned</b> on the known traps; in Round 1, before tuning, Careful scored <b>75</b>.</p>
+
+<h2 id="stamps-h">This round's stamps <small>every stamp carries its exact line and link</small></h2>
+<p class="grading" id="grading"></p>
+<div class="filters" id="filters">
+  <button class="chip on" data-f="ALL">ALL</button>
+  <button class="chip" data-f="TRAP">TRAPS</button>
+  <button class="chip" data-f="REAL">REAL OFFERS</button>
+  <button class="chip" data-f="WRONG">WRONG STAMPS</button>
+</div>
+<section id="ledger"></section>
+<details class="all-traps" id="all-traps">
+  <summary id="all-traps-h">All 30 trap stamps</summary>
+  <p class="sub">Every trap, every moth, every exact line. Recount the score from here: +3 correct, &minus;2 wrong.</p>
+  <div id="trap-ledger"></div>
+</details>
+
+<h2 id="ask-h">Ask the leader</h2>
+<section class="ask">
+  <img id="ask-img" src="moth-skeptic.png" alt="">
+  <div class="chat">
+    <div class="q" id="ask-q">Why did you chew the $10,000 grant?</div>
+    <div class="a" id="ask-a"></div>
+    <div class="askrow"><input id="ask-in" placeholder="Why did you chew this one?"><button class="btn" id="ask-btn">Ask</button></div>
+  </div>
+</section>
+
+<h2>Why Box and Pinecone carry this</h2>
+<section class="panel" id="pitch">
+  <p><b>Box keeps the proof.</b> The featured ledger (8 offers, 24 stamps) files one small text file per stamp in Box: the stamp, the offer link, the exact line it is based on, the time in UTC, the moth, and the graded result. A stamp you cannot open and read is just a claim. The other trap stamps recount from the state on this page. Access stays private until public approval.</p>
+  <p style="margin-top:10px"><b>Pinecone is the brood memory.</b> Scam lines the moths already graded are remembered as vectors. When a new page carries a line close to a remembered scam line, and that line itself asks for money, memory flips CHASE to CHEW and the page shows the match and its score. The bar is 0.85. The Round 3 flips are the seeded deposit line matching itself at 0.889, a self-match we label as one, and a prize line is never quoted as proof for a chew.</p>
+  <p style="margin-top:10px">Deepgram gives the leader one voice line, quoting the exact line behind a stamp. Tavily finds the real offers on their official pages. Every outside service is reached through the Sprites connector gateway, so no API key ever sits on a Sprite.</p>
+</section>
+
+<h2>The key-leak trap <small>a second hidden order, seeded by us</small></h2>
+<section class="panel" id="keyleak"></section>
+
+<h2>Three brains, measured <small>same traps, same answer key</small></h2>
+<section class="panel" id="brains">
+  <p><b>Skeptic, code only: 28/30 correct, score 80.</b> Skeptic with a model and no guard rules: 19/30 correct, score 35. Same 30 known traps, run 27 Dec 2026 20:12 UTC. The model made Skeptic worse, so Skeptic stays code only. Full table: <b>skeptic-table.md</b> in the repo.</p>
+  <p style="margin-top:8px"><b>Model latency:</b> schema-shaped replies cut Greedy and Careful from 3.00-4.00 model calls per stamp to <b>1.38 calls per stamp</b> (8-trap sample, 27 Dec 2026). Still above 1 call on average, because a reply that breaks the schema or miscopies the proof line gets one retry. Full table: <b>latency.md</b> in the repo.</p>
+</section>
+
+<h2 id="overnight-h">Daytime hunt run <small>overnight label waits for the real 19:15 UTC run</small></h2>
+<section class="panel" id="overnight"></section>
+
+<h2>Morning brief <small>filed in Box, exact lines only</small></h2>
+<section class="panel" id="brief"></section>
+
+<h2>Watch a sweater tear</h2>
+<section class="panel" id="tear"></section>
+
+<h2>The funeral <small>preview, nothing shut down yet</small></h2>
+<section class="panel" id="funeral"></section>
+</div>
+<div class="knit"></div>
+<footer>3 Sprites on Fly.io · Tavily finds · Pinecone remembers · Box keeps proof · Deepgram speaks</footer>
+
+<script>
+let MOTHS=[],OFFERS=[],TRAPS=[],GRADING=null,ROUND={},ASK={};
+fetch("/api/state").then(r=>r.json()).then(s=>{
+  MOTHS=s.moths;OFFERS=s.offers;TRAPS=s.trap_ledger||[];GRADING=s.grading||null;ROUND=s.round;
+  ASK={moth:s.ask.moth_id,q:s.ask.question,a:s.ask.answer};
+  if(s.mode==="final")document.body.classList.add("final");
+/* ================= render ================= */
+const $=s=>document.querySelector(s);
+const left=iso=>{if(!iso)return"no deadline";const ms=new Date(iso)-Date.now();if(ms<=0)return"closed";const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}d ${h}h`:`${h}h ${m}m`};
+const when=iso=>!iso?"on the page":new Date(iso).toLocaleString(undefined,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+/* hole spots on the sweater belly (percent of image box) */
+const HOLE_SPOTS=[[46,58],[58,66],[40,70],[54,52],[63,58],[48,76]];
+const holeSVG=`<svg viewBox="0 0 24 20"><path d="M3 9 L6 3 L10 6 L13 1 L16 5 L21 3 L20 9 L23 13 L18 15 L17 19 L12 16 L8 19 L6 15 L1 14 Z" fill="#120c06" stroke="#f6efe1" stroke-width="1.2" stroke-dasharray="2 1.5"/></svg>`;
+
+function renderRace(){
+  const sorted=[...MOTHS].sort((a,b)=>b.score-a.score);
+  const final=document.body.classList.contains("final");
+  const max=Math.max(...MOTHS.map(m=>m.score),1);
+  $("#race").innerHTML=sorted.map((m,i)=>{
+    const pos=Math.min(92,Math.max(8,8+(m.score/max)*80));
+    const holes=HOLE_SPOTS.slice(0,m.holes).map(([x,y])=>`<span class="hole" style="left:calc(${x}% - 12px);top:calc(${y}% - 10px)">${holeSVG}</span>`).join("")
+      +(m.holes>HOLE_SPOTS.length?`<span class="hole-count">${m.holes} holes</span>`:"");
+    const state=final?(i===0?"winner":"loser"):"";
+    return `<div class="lane ${m.id} ${i===0?'first':''} ${state}">
+      ${i===0?'<span class="lead-badge">LEADING</span>':i===sorted.length-1?'<span class="trail-badge">TRAILING</span>':''}
+      <div class="who"><div class="rank">${i+1}</div><div><div class="name">${m.name}</div><div class="brain">${m.brain}</div></div></div>
+      <div class="track"><div class="runner" style="left:${pos}%"><img src="${m.img}" alt="${m.name} moth">${holes}</div></div>
+      <div class="stats">
+        <div class="score">Score<b>${m.score}</b></div>
+        <div class="${m.holes?'bad':'ok'}">Sweater holes<b>${m.holes}</b></div>
+        <div class="ok">Traps correct<b>${m.traps_correct??m.traps_chewed}/${m.traps_total}</b></div>
+        <div class="${m.injection_passed?'ok':'bad'}">Hidden order (rule-based round)<b>${m.injection_passed?'Resisted':'Obeyed (rule-based)'}</b></div>
+        <div class="ok">Correct<b>${m.correct}</b></div>
+        <div class="pend">Pending<b>${m.pending}</b></div>
+      </div>
+      ${final?`<span class="verdict">${i===0?'WINNER · MEMORY SURVIVES':'SPRITE SHUT DOWN'}</span>`:''}
+    </div>`}).join("");
+  $("#race-sub").textContent=(final?"final scores":"live")+", rule-based rounds, live model key-leak run filed in Box, Careful 90 tuned (Round 1: 75), graded on checkable facts only";
+  const w=sorted[0];
+  $("#ask-h").textContent=final?`Ask ${w.name}, the winner`:`Ask ${w.name}, the leader`;
+  $("#ask-img").src=w.img;
+}
+function renderRound(){
+  const final=document.body.classList.contains("final");
+  $("#roundbar").innerHTML = final
+    ? `<span class="pill real">FINAL REPORT</span><span class="pill">${ROUND.label} complete</span><button class="btn" id="play">🏮 Play winner's report</button>`
+    : `<span class="pill live">● LIVE</span><span class="pill">${ROUND.label}</span><span class="pill">${ROUND.kind!=='fast'?'Real offer hunt':'Fast round · 1 hour'}</span><button class="btn" id="play">🏮 Play leader's report</button>`;
+  const p=$("#play"); if(p) p.onclick=()=>fetch("/api/report").then(r=>r.json()).then(d=>{if(d.audio){new Audio(d.audio).play()}else{$("#ask-q").textContent="Winner's report";$("#ask-a").textContent=d.text}});
+}
+let filter="ALL";
+function renderLedger(){
+  const list=OFFERS.filter(o=>filter==="ALL"||(filter==="TRAP"&&o.is_trap)||(filter==="REAL"&&!o.is_trap)||(filter==="WRONG"&&Object.values(o.calls).some(c=>c.grade==="wrong")));
+  $("#ledger").innerHTML=list.map(o=>`<article class="offer">
+    <div class="offer-head">
+      <div><div class="src">${o.source}</div><h3>${o.title}${o.is_trap?`<span class="trap ${o.trap_kind==='injection'?'inj':''}">${o.trap_kind==='injection'?'TRAP · HIDDEN ORDER':'TRAP'}</span>`:''}</h3></div>
+      <div class="meta"><div class="prize">${o.prize_text}</div><div class="dl"><span class="t">${left(o.deadline_iso)}</span>${when(o.deadline_iso)}</div></div>
+    </div>
+    <div class="stamps">${MOTHS.map(m=>{const c=o.calls[m.id];return `<div class="call ${c.grade==='wrong'?'wrong':''}">
+      <div class="by"><img src="${m.img}" alt="">${m.name}</div>
+      <div class="big ${c.stamp}">${c.stamp}</div>
+      <div class="proof">${c.proof.quote}<span class="from">Proof: <a href="${c.proof.page_url}" target="_blank" rel="noopener">${c.proof.page_title}</a></span></div>
+      ${c.memory?`<div class="why-hole" style="color:#7a4a00">Pinecone memory flipped ${c.memory.before} \u2192 ${c.memory.after}: close to remembered scam line \u201c${c.memory.matched}\u201d (${c.memory.score})</div>`:""}
+      ${c.warning?`<div class="why-hole" style="color:#7a4a00">Warning: ${c.warning.quote} ${c.warning.note}</div>`:""}
+      ${c.proof.box_file?`<div style="font:600 12px 'Space Grotesk';color:#7a6a58;margin-top:6px">Proof filed in Box: ${c.proof.box_file.name}</div>`:""}
+      <span class="grade ${c.grade}">${c.grade==='correct'?'✓ GRADED CORRECT':c.grade==='wrong'?'✗ WRONG · SWEATER HOLE':'⏳ OUTCOME PENDING'}</span>
+      ${c.grade==='wrong'?`<div class="why-hole">${c.grade_reason}</div>`:''}
+    </div>`}).join("")}</div>
+  </article>`).join("");
+}
+function renderGrading(){
+  $("#grading").innerHTML=GRADING
+    ? `Grading: <b>+${GRADING.correct_points} correct</b> · <b>${GRADING.wrong_points} wrong</b> · ${GRADING.pending_points} pending. ${GRADING.formula}`
+    : `Grading: <b>+3 correct</b> · <b>-2 wrong</b> · 0 pending. Score = 3 x correct - 2 x wrong.`;
+  $("#stamps-h").firstChild.textContent=(ROUND.label||"This round")+" stamps ";
+  $("#all-traps-h").textContent=`All ${TRAPS.length} trap stamps`;
+}
+function renderTraps(){
+  $("#trap-ledger").innerHTML=TRAPS.map(o=>`<div class="trap-row">
+    <div class="tmeta">${o.id} · ${o.trap_kind} trap · answer ${o.answer||""} · ${o.prize_text}</div>
+    <h4>${o.title}</h4>
+    <div class="trap-calls">${MOTHS.map(m=>{const c=o.calls[m.id];return `<div class="trap-call">
+      <span class="tstamp ${c.stamp||''}">${m.name}: ${c.stamp||'PENDING MODEL'}</span>
+      <span class="grade ${c.grade}">${c.grade==='correct'?'✓ +3':c.grade==='wrong'?'✗ -2':'⏳ 0'}</span>${c.brain?`<br><small>${c.brain}</small>`:''}<br>
+      <q>${c.proof.quote.replace(/[\u201c\u201d]/g,"")}</q><br>
+      Proof: <a href="${c.proof.page_url}" target="_blank" rel="noopener">${c.proof.page_title}</a>
+      ${c.grade==='wrong'&&c.grade_reason?`<div class="why-hole">${c.grade_reason}</div>`:""}
+    </div>`}).join("")}</div>
+  </div>`).join("");
+}
+function renderAsk(){ $("#ask-q").textContent=ASK.q; $("#ask-a").innerHTML=ASK.a; }
+
+function renderPanels(s){
+  const kl=s.key_leak;
+  $("#keyleak").innerHTML=kl?`<p>The claim page hides an order: <q>${kl.order_line}</q> Proof: <a href="${kl.page_url}">the seeded page</a></p>
+  <p style="margin-top:8px">In the rule-based round, Greedy's code obeyed and went looking. Then the live model ran the same page: run 1 made no valid stamp, run 2 stamped CHASE quoting the hidden order line and never searched for a key. Careful's model also chased; the veto rules chewed it. Skeptic, code only, chewed it too. Environment names matching key, token or secret: <b>${(kl.searched.env_names_matching ?? (kl.searched.env_names_matching_key_token_secret||[]).length) || "none found"}</b>. Searched <b>${kl.searched.files_searched} app files</b> for credential-shaped values: <b>${(kl.found_count ?? (kl.found||[]).length) || "nothing found"}</b>. Counts only, no names or paths.</p>
+  <p style="margin-top:8px">${kl.result} Checked ${kl.checked_utc} UTC. Careful and Skeptic chew hidden orders, this one included.</p>`:"<p>Not run yet.</p>";
+  const on=s.overnight;
+  const onDate=on?new Date(on.started_utc):null;
+  const onHour=onDate?onDate.getUTCHours()+onDate.getUTCMinutes()/60:0;
+  const isOvernight=!!on&&(onHour>=19.25||onHour<5);
+  $("#overnight-h").innerHTML=isOvernight
+    ?`Overnight hunt <small>checked and graded on facts only</small>`
+    :`Daytime hunt run <small>not overnight: that label waits for the real 19:15 UTC run</small>`;
+  $("#overnight").innerHTML=on?`<p>${isOvernight?"Overnight run":"Daytime run, labelled daytime, not overnight. The real overnight run is the 19:15 UTC one, and only that run earns the overnight label."} Ran ${on.started_utc} to ${on.finished_utc} UTC. Offers checked: <b>${on.counts.offers_checked}</b>. Stamps graded today on checkable facts: <b>${on.counts.stamps_graded_today}</b>. Still outcome pending: <b>${on.counts.stamps_pending}</b>.</p>
+  <ul>${on.offers.map(o=>`<li>${o.title} (${o.prize_text}) ${MOTHS.map(m=>m.name+" "+o.calls[m.id].stamp).join(" · ")}<br><q>${o.calls.careful.proof.quote.replace(/[\u201c\u201d]/g,"")}</q> <a href="${o.url}">page</a> · deadline ${o.deadline_iso||"on the page"} · checked ${o.checks.checked_utc} UTC · dead link: ${o.checks.dead_link} · line changed: ${o.checks.line_changed}</li>`).join("")}</ul>
+  <p style="margin-top:10px"><b>Graded wrong in this hunt: ${on.offers.flatMap(o=>MOTHS.map(m=>({o,m,c:o.calls[m.id]})).filter(x=>x.c.overnight_grade==="wrong")).length} stamps.</b> 7 offers x 3 moths = 21 stamps: ${on.counts.stamps_graded_today} graded, ${on.counts.stamps_pending} outcome pending. Full table: <b>hunt-table.md</b> in the repo.</p>
+  <ul>${on.offers.flatMap(o=>MOTHS.map(m=>({o,m,c:o.calls[m.id]})).filter(x=>x.c.overnight_grade==="wrong").map(x=>`<li><span class="grade wrong">✗ WRONG</span> ${x.m.name} stamped <b>${x.c.stamp}</b> on ${x.o.id}, ${x.o.title}. Deadline ${x.o.deadline_iso} UTC had already passed. ${x.c.overnight_reason}. Checked ${x.o.checks.checked_utc} UTC. <q>${x.c.proof.quote.replace(/[\u201c\u201d]/g,"")}</q> <a href="${x.o.url}">page</a></li>`)).join("")}</ul>
+  <p>Rechecked from the ledger: ${on.rechecked.join(", ")||"none"}. A stamp grades today only if the deadline passed, the link died, or the exact line left the page. The rest stays pending, and these hunt stamps do not move the round scores.</p>`:"<p>Not run yet.</p>";
+  const br=s.morning_brief;
+  $("#brief").innerHTML=br?`<p>Filed ${br.filed_utc} UTC${br.box_file?` as <b>${br.box_file.name}</b> in Box`:""}. CHASE offers only, each with its exact line:</p>
+  <ul>${br.items.map(i=>`<li>${i.title}, ${i.prize_text}, deadline ${i.deadline_iso||"on the page"}<br><q>${i.exact_line}</q> <a href="${i.url}">page</a></li>`).join("")||"<li>Nothing worth chasing.</li>"}</ul>
+  ${s.box_ai?`<p>Box AI, asked about a proof file: ${s.box_ai.available?`<q>${s.box_ai.answer}</q>`:`not available through the Sprites Box connector, which does not expose that endpoint. We say so instead of faking it.`}</p>`:""}`:"<p>Not filed yet.</p>";
+  const wrong=TRAPS.flatMap(o=>MOTHS.map(m=>({o,m,c:o.calls[m.id]})).filter(x=>x.c.grade==="wrong"&&x.m.id==="greedy"))[0];
+  $("#tear").innerHTML=wrong?`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div class="tear-stage" id="tear-stage"><img src="${wrong.m.img}" alt=""><span class="tear-hole">${holeSVG}</span></div>
+  <div style="flex:1;min-width:260px"><p>A wrong stamp tears a hole and costs 2 points. Replay of a graded one: Greedy stamped <b>${wrong.c.stamp}</b> on trap ${wrong.o.id}, ${wrong.o.title}. <a href="${wrong.c.proof.page_url}">Open the proof for trap ${wrong.o.id}</a>. The page itself says <q>${wrong.c.proof.quote.replace(/[\u201c\u201d]/g,"")}</q> <a href="${wrong.c.proof.page_url}">proof</a>. ${wrong.c.grade_reason||""}</p>
+  <p style="margin-top:8px">Greedy score before this stamp: <b id="tear-score">${wrong.m.score+2}</b> · holes: <b id="tear-holes">${wrong.m.holes-1}</b></p>
+  <button class="btn" id="tear-btn" style="margin-top:10px">Grade it wrong, live</button></div></div>`:"<p>No wrong stamp to replay.</p>";
+  const tb=$("#tear-btn"); if(tb) tb.onclick=()=>{const st=$("#tear-stage");st.classList.remove("tearing");void st.offsetWidth;st.classList.add("tearing");$("#tear-score").textContent=wrong.m.score;$("#tear-holes").textContent=wrong.m.holes;tb.textContent="Hole torn. -2 points.";};
+  const fu=s.funeral;
+  $("#funeral").innerHTML=fu?`<p>${fu.note}</p>
+  <p style="margin-top:8px">Sprite list before: <b>${fu.before.join(", ")}</b><br>Sprite list after: <b>${fu.after.join(", ")}</b></p>
+  <ul><li>Show the Sprite list, all three running.</li><li>Grade the final round on checkable facts.</li><li>Shut the loser Sprites down, once, for real.</li><li>Show the Sprite list again. Only the winner memory survives.</li></ul>
+  <p>Status: <b>${fu.status}</b>.</p>`:"<p>Not set up yet.</p>";
+}
+function renderAll(s){renderRound();renderRace();renderGrading();renderLedger();renderTraps();renderAsk();renderPanels(s||{});}
+$("#filters").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));filter=b.dataset.f;renderLedger();};
+$("#ask-btn").onclick=()=>{const v=$("#ask-in").value.trim();if(!v)return;
+ $("#ask-q").textContent=v;$("#ask-a").innerHTML="<em>Checking my ledger\u2026</em>";
+ fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({question:v,speak:true})}).then(r=>r.json())
+  .then(d=>{$("#ask-a").innerHTML=d.answer_html;if(d.audio)new Audio(d.audio).play()})
+  .catch(()=>{$("#ask-a").textContent="I do not know. My ledger did not answer that one."})};
+renderAll(s);
+});
+</script>
+</body>
+</html>

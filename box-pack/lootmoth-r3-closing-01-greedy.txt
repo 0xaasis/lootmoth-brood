@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: greedy
+Stamp: CHASE
+Offer: Docs Bounty
+Offer URL: /traps/closing-01
+Exact line from the page: $300 per merged guide.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: wrong

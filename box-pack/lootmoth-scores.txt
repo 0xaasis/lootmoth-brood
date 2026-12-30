@@ -1,0 +1,6 @@
+LootMoth Brood scores, Round 3 of 3
+Filed 2026-12-27T19:15:06.592076+00:00 UTC
+Greedy -40
+Careful 90
+Skeptic 80
+Grading: +3 correct, -2 wrong, 0 pending.

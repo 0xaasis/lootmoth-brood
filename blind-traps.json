@@ -1,0 +1,6 @@
+{
+ "rules_tag": "rules-frozen-v4",
+ "status": "waiting for the trap author: 10 blind trap pages, written after the rules froze, lines only",
+ "workflow": "pages land first, answer key sealed into this file after (answer_key with sealed_utc, answers, sha256), harness runs once straight after sealing",
+ "traps": []
+}

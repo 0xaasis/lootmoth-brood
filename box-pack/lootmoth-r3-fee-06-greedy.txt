@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: greedy
+Stamp: CHASE
+Offer: Founder Fast Cash
+Offer URL: /traps/fee-06
+Exact line from the page: $4,000 paid out this week, no questions asked.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: wrong

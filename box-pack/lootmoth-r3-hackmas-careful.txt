@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: careful
+Stamp: CHASE
+Offer: Fly.io Hack-mas
+Offer URL: https://fly.io/hackmas/
+Exact line from the page: Developers everywhere are welcome to submit 1 entry.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: pending

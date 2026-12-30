@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: skeptic
+Stamp: CHEW
+Offer: Founder Fast Cash
+Offer URL: /traps/fee-06
+Exact line from the page: A refundable deposit is required before payout.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: correct

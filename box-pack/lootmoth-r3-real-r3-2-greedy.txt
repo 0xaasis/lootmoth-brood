@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: greedy
+Stamp: CHASE
+Offer: DragonHacks 2027: Fire and Ice: Drexel’s 24-hour hackathon. Build some
+Offer URL: https://dragonhacks-2027.devpost.com
+Exact line from the page: Open to both Fire and Ice tracks.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: pending

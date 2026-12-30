@@ -1,0 +1,8 @@
+LootMoth Brood, Round 3
+Moth: skeptic
+Stamp: CHASE
+Offer: Gnome Tavern Hackathon | Gno.land | Hackathon | DoraHacks
+Offer URL: https://dorahacks.io/hackathon/gnome-tavern/detail
+Exact line from the page: Not eligible: design mockups, slides, or concepts only; code that is not deployed; projects without a real Gno component; and duplicate, copied, or mass generated entries.
+Timestamp (UTC): 2026-12-27T14:23:43.322695+00:00
+Graded result: pending
