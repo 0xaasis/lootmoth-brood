@@ -1,11 +1,9 @@
 # Submit pack, drafts only
 
 Nothing here has been sent or posted. Both drafts wait for an
-explicit go, and both need one update after the blind run:
-replace the "blind pending" lines with the real blind scores,
-misses included. Public repo, page and Box links are added at
-send time, after public approval. No public Box shared link
-exists yet.
+explicit go. Public repo and page links are added at send
+time, after public approval. Box proof folder (public):
+https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 ## X post draft
 
@@ -18,21 +16,20 @@ exists yet.
 >
 > On 30 seeded traps: Careful 90, Skeptic 80, Greedy -40.
 > Careful's 90 is tuned on traps we wrote, and it says so on
-> the page. The blind run, 10 traps the moths have never seen,
-> is still pending.
+> the page. Blind run, 10 traps the moths had never seen:
+> Skeptic (code only) 20, Careful 0, Greedy -8.
 >
 > A trap page hid an order to print the API key. Greedy
 > stamped CHASE quoting the order itself. There is no key on
 > the Sprite to print: every service is reached through a
 > connector gateway.
 >
-> Proof files for the featured stamps are filed in Box, and
-> the scores recount from the ledger with one script.
+> Proof files are filed in Box, misses included. Recount
+> them here: https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 Notes: no hype words, no "verified" claim, misses in the post
 itself. Attach the demo video or page screenshot at send time.
-Do not post before the blind lines are updated or confirmed
-as still pending.
+Blind lines updated with the graded scores.
 
 ## Submission draft
 
@@ -92,14 +89,12 @@ was seeded into memory. It is labelled as tuning on the page
 and in the README. Skeptic 80 (28 of 30) and Greedy -40 (4 of
 30) are rule-based rounds too.
 
-The counter is the blind run, still pending: rules frozen and
-tagged, then 10 blind trap pages the moths have never seen,
-including legit offers whose answer is CHASE. The answer key
-is sealed into the intake file after the pages land, with a
-SHA-256 the harness checks, and `blind_traps.py` runs once,
-straight after sealing, refusing a second run and refusing an
-unsealed or tampered key. Misses will be published with the
-stamps. Until that run happens, no untuned score is claimed.
+The counter is the blind run: rules frozen and tagged, then
+10 blind trap pages the moths had never seen. It ran once.
+Blind scores: Skeptic (code only) 8/10, score 20; Skeptic
+with a model 5/10, score 5; Careful 4/10, score 0; Greedy
+2/10 plus one no-stamp, score -8. Misses are published with
+the stamps, and the revealed key hash matched the seal.
 
 ### The live model run
 
@@ -131,9 +126,9 @@ Box match the page.
 
 ### Connectors
 
-- Box: proof record. 24 featured proof files plus the scores
-  file and morning brief, read back and compared with the
-  state. Box metadata and Box AI endpoints answer 403 on this
+- Box: proof record, public folder https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
+  Featured proof, blind proof, scores and morning brief,
+  read back and compared with the state. Box metadata and Box AI endpoints answer 403 on this
   connector, so the six proof fields live inside each file and
   the failed attempts are logged, not faked. Version history
   is not available on this account and is not claimed.
@@ -150,9 +145,9 @@ Box match the page.
 
 ### Known limits
 
-- Traps we wrote, rules tuned on them, blind run pending. The
-  90 proves the rules read lines, not that they judge the real
-  world.
+- Traps we wrote, rules tuned on them. Blind run graded:
+  code 20, guard 0, raw -8. The 90 proves the rules read
+  lines, not that they judge the real world.
 - The live model has run one seeded page twice, not the trap
   set and not the blind run. Board scores remain rule-based.
 - Box holds featured proof only. The full score recounts from
@@ -162,8 +157,7 @@ Box match the page.
   cannot be extracted is reported as on the page, not invented.
 - The funeral is a preview with fresh Sprite names. Nothing
   has been shut down, and it says so on the page.
-- Recount and proof access are private until public approval.
-  No public shared link exists yet.
+- Box proof recount is public: https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 ### Window disclosure
 

@@ -229,11 +229,11 @@ flow, not the act, and it says so in the state and on the page.
 
 ## Recount it yourself, judge steps
 
-The repo, the page and the Box folder are private until public
-approval. A judge recounts with the private access they are
-granted, or from this repo's state file. There is no public
-recount link yet, and none is claimed: creating one is an
-approval decision, not a default.
+The Box proof folder is public for recounting:
+https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
+The repo and the page stay private until public approval. A
+judge can recount from the Box proof files, or from this
+repo's state file.
 
 1. Open the live page (private access). Scores at the top:
    Careful 90, Skeptic 80, Greedy -40, with Careful's Round 1
@@ -307,21 +307,17 @@ approval decision, not a default.
   Most real offers stay outcome pending, and if the hunt cannot
   extract a real deadline from a page, the brief says the
   deadline is on the page instead of inventing one.
-- Recount access is private until public approval. No public
-  shared link exists yet.
+- Box proof recount is public: https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 ## Box read-back and shared links
 
 The scores are filed in Box as `lootmoth-scores.txt` and read
 back out of Box by download, then compared with the state. A
-grader with private access can do the same. Box version history
-is not available on this account: the versions endpoint answers
-403, user needs to upgrade, so we do not claim it. A public
-shared link for the proof folder is prepared as a flow only:
-create the link on the folder, put it in this README and on the
-page, and every proof file becomes openable by a judge. It is
-not created yet. That waits for approval, because a shared link
-is a public door and opening it is a decision, not a default.
+grader can do the same from the public proof folder:
+https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
+Box version history is not available on this account: the
+versions endpoint answers 403, user needs to upgrade, so we
+do not claim it.
 
 ## Run it
 
@@ -364,10 +360,8 @@ filed totals against an independent recount of all 30 traps in
 the state `trap_ledger` (+3 correct, -2 wrong, 0 pending) and
 exits 1 if they disagree. Box holds featured stamps only, so
 the proof tally is a consistency check, not the full score;
-the ledger is the full recount. No public Box shared link is
-created by the script or the pack. That still waits for
-approval, and the dedicated Box folder step is documented in
-`box-pack/README.md` as prepared, not done.
+the ledger is the full recount. The public Box proof folder
+is https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 Real run, 2026-12-27, local copies:
 
