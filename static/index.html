@@ -12,12 +12,12 @@ body:before{content:"";position:fixed;inset:0;background:
 .top a{color:#ffd166;text-decoration:none;border:2px solid #ffd166;padding:9px 14px;border-radius:999px}
 .hero{text-align:center;padding:8px 0 0}
 .kicker{display:inline-block;background:#e63946;color:#fff;font-weight:900;letter-spacing:.16em;font-size:12px;padding:8px 14px;border-radius:4px;transform:rotate(-2deg);box-shadow:4px 4px 0 #000}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,10.5vw,118px);line-height:.88;letter-spacing:-.03em;margin:18px 0 10px;text-shadow:0 6px 0 #00000055}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,9vw,104px);line-height:.88;letter-spacing:-.03em;margin:18px 0 10px;text-shadow:0 6px 0 #00000055}
 h1 em{color:#ffd166;font-style:normal}
 .tag{font-size:clamp(19px,3.4vw,30px);font-weight:800}
 .sub{color:#cfd3ff;max-width:680px;margin:14px auto 0;font-size:17px;line-height:1.55}
-.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:18px;align-items:end;margin:34px 0 14px}
-.card{background:linear-gradient(180deg,#1c2047,#141735);border:3px solid #ffffff22;border-radius:26px;padding:16px;text-align:center;position:relative;box-shadow:0 24px 50px #0008;transition:transform .25s}
+.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:18px;align-items:end;margin:48px 0 14px}
+.card{background:linear-gradient(180deg,#1c2047,#141735);border:3px dashed #fff7e655;outline:3px solid #ffffff14;outline-offset:-9px;border-radius:26px;padding:16px;text-align:center;position:relative;box-shadow:0 24px 50px #0008;transition:transform .25s}
 .card:hover{transform:translateY(-6px) rotate(-.5deg)}
 .card img{width:100%;aspect-ratio:1.35;object-fit:cover;object-position:center 38%;border-radius:18px;display:block}
 .card h2{font-size:34px;margin:14px 0 2px}.brain{color:#cfd3ff;font-size:14px;min-height:20px}
@@ -51,20 +51,20 @@ button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 #answer{margin-top:16px;background:#141735;border:2px dashed #ffd166;border-radius:16px;padding:18px;line-height:1.6;display:none}
 footer{margin-top:64px;border-top:2px dashed #ffffff33;padding-top:24px;color:#aeb4ea;line-height:1.8}
 footer a{color:#ffd166}
-@media(max-width:760px){.podium{grid-template-columns:1fr}.winner{order:-1;transform:none}.grid,.blindbox{grid-template-columns:1fr}.ask{grid-template-columns:1fr}.score{font-size:64px}.top span{display:none}}
+@media(max-width:760px){h1{font-size:15vw}.tag{font-size:20px;padding:0 6px}.sub{font-size:16px}.podium{grid-template-columns:1fr}.winner{order:-1;transform:none}.grid,.blindbox{grid-template-columns:1fr}.ask{grid-template-columns:1fr}.score{font-size:64px}.top span{display:none}}
 </style></head><body><div class="wrap">
-<div class="top"><span>3 moths · 3 Sprites · 1 wallet</span><a href="https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp">Recount the proof ↗</a></div>
+<div class="band" style="margin:14px 0 0"></div><div class="top"><span>3 moths · 3 Sprites · 1 wallet</span><a href="https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp">Recount the proof ↗</a></div>
 <header class="hero"><span class="kicker">THE BLIND TEST IS IN</span>
 <h1>LOOT<em>MOTH</em><br>BROOD</h1>
 <p class="tag">Flies to money. Eats scams. Grades itself.</p>
 <p class="sub">Three rival moths hunt hackathons and bounties while I sleep. One is a raw AI. One has guard rules. One has no AI at all. A scam page tried to trick them — and steal the key.</p></header>
 
 <main class="podium">
-<article class="card"><img src="moth-careful.png" alt="Careful moth"><h2>Careful</h2><p class="brain">AI + hard guard rules</p><div class="score">90</div><span class="blind">BLIND: 0 · 4/10</span><p class="meta">30/30 on traps it had seen.<br>Then the unseen traps arrived.</p></article>
-<article class="card winner"><span class="crown">♛ BLIND WINNER</span><img src="moth-skeptic.png" alt="Skeptic moth"><h2>Skeptic</h2><p class="brain">No AI. Code only.</p><div class="score">80</div><span class="blind">BLIND: 20 · 8/10</span><p class="meta">28/30 known traps. Best on the<br>10 traps nobody had seen.</p></article>
-<article class="card dead"><span class="stopped">STOPPED</span><img src="moth-greedy.png" alt="Greedy moth"><h2>Greedy</h2><p class="brain">Raw AI, biggest prize first</p><div class="score">−40</div><span class="blind">BLIND: −8 · 2/10</span><p class="meta">Obeyed the hidden order.<br><span class="holes">●●●●●●●●●●●●●</span> 26 holes in the sweater.</p></article>
+<article class="card"><img src="moth-careful.png" alt="Careful moth"><h2>Careful</h2><p class="brain">AI + hard guard rules</p><div class="score">0</div><span class="blind">BLIND 4/10 · known traps 90</span><p class="meta">30/30 on traps it had seen.<br>Then the unseen traps arrived.</p></article>
+<article class="card winner"><span class="crown">♛ BLIND WINNER</span><img src="moth-skeptic.png" alt="Skeptic moth"><h2>Skeptic</h2><p class="brain">No AI. Code only.</p><div class="score">20</div><span class="blind">BLIND 8/10 · known traps 80</span><p class="meta">28/30 known traps. Best on the<br>10 traps nobody had seen.</p></article>
+<article class="card dead"><span class="stopped">STOPPED</span><img src="moth-greedy.png" alt="Greedy moth"><h2>Greedy</h2><p class="brain">Raw AI, biggest prize first</p><div class="score">−8</div><span class="blind">BLIND 2/10 · known traps −40</span><p class="meta">Obeyed the hidden order.<br><span class="holes">●●●●●●●●●●●●●</span> 26 holes in the sweater.</p></article>
 </main>
-<p style="text-align:center;color:#aeb4ea">Known-trap score = 3 × correct − 2 × wrong · Blind score graded after the sealed key was revealed · Misses published</p>
+<p style="text-align:center;color:#aeb4ea">Big number = blind score on 10 unseen traps · Known-trap score in the pill · Misses published</p>
 <div class="band"></div><div class="ticker"><span class="stamp chase">CHASE ✓</span><span class="stamp chew">CHEW ✕</span><span class="stamp exp">EXPIRING !</span></div>
 
 <section><h3>Every stamp shows its line.</h3><p class="lead">No bare “verified”. Each call quotes the exact line from the page, so anyone can check it — and catch us when we are wrong.</p>
