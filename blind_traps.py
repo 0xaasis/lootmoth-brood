@@ -3,7 +3,7 @@
 Workflow, in order, no step skipped:
 
 1. The moth rules freeze and are tagged. No rule edits after.
-2. A second builder builds the 10 blind trap pages and drops them in
+2. The trap author builds the 10 blind trap pages and drops them in
    blind-traps.json, lines only, no answers in the pages.
 3. The answer key is sealed into the same intake file, after
    the pages land: an ``answer_key`` block with the answers, the

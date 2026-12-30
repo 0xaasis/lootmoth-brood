@@ -54,12 +54,12 @@ is brood-wide, not per moth; that is stated, not dressed up.
 
 ### Verify it in five steps
 
-1. Open the page. Scores at the top: Careful 90, Skeptic 80,
-   Greedy -40, with Careful's Round 1 score of 75 in the round
-   history. Board scores are the rule-based rounds, labelled
-   that way; the live model run is separate.
-2. Open "All 30 trap stamps". Every trap shows its answer and
-   all three stamps with exact lines and links. Count per moth:
+1. Open the page. Big numbers are the blind scores: Skeptic
+   20, Careful 0, Greedy -8. Pills carry the known-trap
+   board: Careful 90, Skeptic 80, Greedy -40, tuned on traps
+   we wrote and labelled that way.
+2. Read `blind-results.md` for the unseen traps. For the
+   known traps, count per moth from the state ledger:
    +3 for a stamp matching the answer, -2 for one that does
    not. Careful 30 correct, Skeptic 28, Greedy 4.
 3. Or run `python3 recount.py --local`. It reads the exported
@@ -128,7 +128,7 @@ Box match the page.
 
 - Box: proof record, public folder https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
   Featured proof, blind proof, scores and morning brief,
-  read back and compared with the state. Box metadata and Box AI endpoints answer 403 on this
+  read back and compared with the state. Box metadata and question endpoints answer 403 on this
   connector, so the six proof fields live inside each file and
   the failed attempts are logged, not faked. Version history
   is not available on this account and is not claimed.
@@ -155,8 +155,8 @@ Box match the page.
 - Overnight grading only grades what is checkable that day.
   Most real offers stay outcome pending, and a deadline that
   cannot be extracted is reported as on the page, not invented.
-- The funeral is a preview with fresh Sprite names. Nothing
-  has been shut down, and it says so on the page.
+- Greedy's Sprite was stopped for real after the blind run
+  (2026-12-30T21:47:59Z, warm stopped, not destroyed).
 - Box proof recount is public: https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 ### Window disclosure
@@ -168,5 +168,5 @@ In full: the moth art and design mockup were first drafted
 disclosed here rather than hidden. The repo code is from 26 Dec
 on, and the three fresh moth Sprites are from 27 Dec 2026 at
 14:34 UTC, inside the window. A disclosure note to the
-organisers is drafted, and the art will be replaced if the
-early draft is not acceptable.
+organisers is drafted. The art on the page is the redraw
+from 27 Dec 2026.

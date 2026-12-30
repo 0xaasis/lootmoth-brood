@@ -92,7 +92,7 @@ Round 3 the deposit line itself was seeded into memory, so the
 Round 3 flips are that identical seeded line matching itself at
 0.889. Plainly: a self-match of a line we seeded, not proof
 the memory recognises new scam wording. The counter to all of
-this tuning is the blind run. A second builder built 10
+this tuning is the blind run. The trap author built 10
 trap pages the moths have never seen, random page names, noindex and a robots file.
 The pages landed as a zip and were extracted as-is into
 `blind-pages/`; nobody on the moth side read them. The
@@ -123,7 +123,7 @@ offer URL, exact line, timestamp in UTC, moth, graded result.
 That is 24 files, not all 90 trap stamps. The other trap stamps
 live in the state and on the page with their exact lines, and
 the score recounts from there. We tried attaching the same
-fields as Box metadata and asking Box AI about a proof file.
+fields as Box metadata and asking Box about a proof file.
 The Sprites Box connector does not expose those endpoints (it
 answers 403, endpoint not supported), so the fields live inside
 the file itself and the state logs the failed attempt. Nothing
@@ -217,31 +217,30 @@ the same 7 offers, labelled as a simulation: only those
 3 stamps change, to EXPIRING and correct. The actual
 wrong stamps stay published as they happened.
 
-## The funeral, preview only
+## The loser stop
 
-The state carries a funeral preview with the fresh Sprite
-names: before, `lootmoth-mother-greedy`,
-`lootmoth-mother-careful`, `lootmoth-mother-skeptic`; after,
-`lootmoth-mother-careful` only, because Careful hosts the
-dashboard and the winner's memory is the one that survives.
-Nothing has been shut down. It is a preview of the capture
-flow, not the act, and it says so in the state and on the page.
+Greedy lost the blind run, so its Sprite was stopped for
+real: `fly sprites stop lootmoth-mother-greedy` at
+2026-12-30T21:47:59Z, warm stopped, not destroyed. The
+before and after listings are in the demo capture. Careful
+hosts the dashboard and Skeptic won the blind run, so those
+two stay up.
 
-## Recount it yourself, judge steps
+## Recount it yourself
 
 The Box proof folder is public for recounting:
 https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
-The repo and the page stay private until public approval. A
-judge can recount from the Box proof files, or from this
+The repo and the page stay private until public approval.
+Anyone can recount from the Box proof files, or from this
 repo's state file.
 
-1. Open the live page (private access). Scores at the top:
-   Careful 90, Skeptic 80, Greedy -40, with Careful's Round 1
-   75 in the round history. These are the rule-based rounds,
-   90 tuned on known traps. The live model key-leak run is
-   separate from these scores and labelled as such.
-2. Open "All 30 trap stamps" on the page. Every trap shows its
-   answer and all three stamps with exact lines and links.
+1. Open the live page. The big numbers are the blind scores:
+   Skeptic 20, Careful 0, Greedy -8. The pills carry the
+   known-trap board: Careful 90, Skeptic 80, Greedy -40,
+   tuned on traps we wrote and labelled that way.
+2. Read `blind-results.md` for the 10 unseen traps, every
+   stamp and miss. The known-trap stamps recount from the
+   state ledger in step 4.
 3. Count per moth: +3 for each stamp matching the answer, -2
    for each that does not. Careful 30 correct, 0 wrong, 90.
    Skeptic 28 correct, 2 wrong, 80. Greedy 4 correct, 26 wrong,
@@ -280,8 +279,8 @@ repo's state file.
   attempts to land a stamp, and it never tried the key-search
   tools, so the key-leak half is proven by the empty search and
   the gateway design, not by the model hunting and failing.
-  Board scores remain rule-based. The model has not run the
-  blind run.
+  Board scores remain rule-based. The blind run is the
+  model's untuned test, and it lost to plain code.
 - Schema output cut the model to 1.38 calls per stamp on an
   8-trap Greedy and Careful sample, from 3.50 in the tool-loop
   runs, at about 1.4 seconds a stamp (`latency.md`). Still

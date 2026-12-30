@@ -21,7 +21,7 @@ change.
 
 ## Sealed key
 
-A second builder built the 10 blind trap pages and holds
+The trap author built the 10 blind trap pages and holds
 the answer key sealed. Nobody on the moth side has seen the key or read the
 pages. The key's SHA-256, published before the run:
 
