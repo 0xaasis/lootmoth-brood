@@ -94,7 +94,7 @@ def test_grade_checks_sealed_hash(tmp_path, monkeypatch):
     key = tmp_path / "key.json"
     key.write_text(json.dumps(answers))
     monkeypatch.setattr(blind_grade, "SEALED_KEY_SHA256",
-                        blind_grade.key_hash(answers))
+                        blind_grade.key_hash(key))
     out = blind_grade.grade(stamps_path=tmp_path / "s.json",
                             key_path=key,
                             results_path=tmp_path / "r.json",

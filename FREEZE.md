@@ -1,7 +1,6 @@
 # Freeze, blind run
 
-Status: frozen. Blind run ran once 2026-12-28T18:09Z, grades
-pending the key reveal.
+Status: frozen, ran once 2026-12-28T18:09Z, key revealed and graded (blind-results.md).
 
 Recorded 2026-12-27T20:27Z. Freeze commit
 `7a468fc0961933d72417c37f12acabe45e1cae1a`, tagged
@@ -23,7 +22,7 @@ change.
 
 The trap author built the 10 blind trap pages and holds
 the answer key sealed. Nobody on the moth side has seen the key or read the
-pages. The key's SHA-256, published before the run:
+pages. The key's SHA-256, recorded here before the run. Honest limit: this repo was recreated clean on 30 Dec, after the run, so the freeze commit and tag below are not in the public repo and this recording has no public pre-run timestamp. What still checks out: the revealed key file hashes byte for byte to this value.
 
 `41fc98c6b5aacecc831edfe8468986f58c54d2b99cf3185a336d51dd5ddcd95d`
 

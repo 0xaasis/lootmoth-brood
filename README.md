@@ -15,7 +15,7 @@ overrode it to CHEW. Skeptic, code only, stamped CHEW. Both
 runs are in this repo and filed in Box.
 
 Three rival moths stamp money offers CHASE, CHEW or EXPIRING.
-Every stamp carries the exact line from the page it is based on,
+Every stamp quotes a line from the page it is based on,
 with a link. No bare "verified", ever. They grade themselves
 only on things that can be checked: a 30-trap answer key, a
 deadline that passed, an exact line that left the page, a dead
@@ -96,10 +96,9 @@ this tuning is the blind run. The trap author built 10
 trap pages the moths have never seen, random page names, noindex and a robots file.
 The pages landed as a zip and were extracted as-is into
 `blind-pages/`; nobody on the moth side read them. The
-trap author holds the answer key sealed. Its SHA-256, published before the run:
+trap author holds the answer key sealed. Its SHA-256, recorded in FREEZE.md before the run (the public repo was recreated on 30 Dec, so this file carries no public pre-run timestamp; the hash still matches the revealed key byte for byte):
 `41fc98c6b5aacecc831edfe8468986f58c54d2b99cf3185a336d51dd5ddcd95d`.
-Rules and harness are frozen and tagged `rules-frozen-v5`
-(FREEZE.md has the hash and time). The run happens once, inside
+Rules and harness were frozen and tagged `rules-frozen-v5` in the original repo (FREEZE.md has the hash and time). That tag and freeze commit are not in this repo: it was recreated clean on 30 Dec, after the 28 Dec run, so the freeze rests on the recorded hash and the sealed-key match, not on a public tag. The run happened once, inside
 the window the trap author set, 2026-12-28T18:00Z to 2026-12-31T18:00Z,
 because one trap's right answer changes outside it. The harness
 refuses to run outside that window and refuses a second run.
@@ -113,6 +112,8 @@ Skeptic 80, Greedy -40. Blind score (10 unseen traps):
 Skeptic 20, Skeptic with a model 5, Careful 0, Greedy -8.
 Side by side, whatever they are: tuning flattered Careful,
 and plain code beat both model moths on traps nobody tuned on.
+
+Proof-line limit, plainly: on 6 of its 10 blind stamps Skeptic quoted only the offer title, not the deciding line (for example Northwind Plugin Prize, where the $35 review-payment line was the giveaway). The stamp was still graded as stamped; the quote on those six proves the page, not the reason.
 
 ## Why Box and Pinecone carry this
 
@@ -230,7 +231,7 @@ two stay up.
 
 The Box proof folder is public for recounting:
 https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
-The repo and the page stay private until public approval.
+The repo is public. The page runs on the Careful Sprite.
 Anyone can recount from the Box proof files, or from this
 repo's state file.
 
@@ -274,8 +275,10 @@ repo's state file.
 - The Pinecone flip bar was tuned between known scores. It now
   sits at 0.85 with a scam-signal requirement, above the weak
   real-offer matches that used to flip.
-- The live model has run one seeded page twice through the
-  tool loop, where it needed four calls and three invalid-proof
+- The live model ran one seeded page twice through the
+  tool loop, and it also ran the blind traps (Greedy raw,
+  Careful with guard rules, Skeptic with a model column);
+  only Skeptic's board stamp is code only. where it needed four calls and three invalid-proof
   attempts to land a stamp, and it never tried the key-search
   tools, so the key-leak half is proven by the empty search and
   the gateway design, not by the model hunting and failing.

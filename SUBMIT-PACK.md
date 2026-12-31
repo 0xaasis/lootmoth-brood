@@ -1,8 +1,6 @@
-# Submit pack, drafts only
+# Submit pack
 
-Nothing here has been sent or posted. Both drafts wait for an
-explicit go. Public repo and page links are added at send
-time, after public approval. Box proof folder (public):
+Submitted 31 Dec 2026. Repo is public, X post is live. Box proof folder (public):
 https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 
 ## X post draft
@@ -11,8 +9,9 @@ https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp
 >
 > Three moths stamp money offers CHASE, CHEW or EXPIRING.
 > Greedy is a raw model, Careful is the same model with veto
-> rules in code, Skeptic is code only. Every stamp quotes the
-> exact line it is based on.
+> rules in code, Skeptic is code only. Every stamp quotes a
+> line from the page it is based on (on 6 blind stamps Skeptic
+> quoted only the title; that limit is in the README).
 >
 > On 30 seeded traps: Careful 90, Skeptic 80, Greedy -40.
 > Careful's 90 is tuned on traps we wrote, and it says so on
@@ -36,8 +35,8 @@ Blind lines updated with the graded scores.
 ### What it is
 
 LootMoth Brood: three rival agents stamp money offers CHASE,
-CHEW or EXPIRING, each stamp backed by the exact line from the
-page and a link. Greedy is one raw AI model with tools and no
+CHEW or EXPIRING, each stamp backed by a quoted line from the
+page and a link. Limit: on 6 of 10 blind stamps Skeptic quoted only the offer title, not the deciding line. Greedy is one raw AI model with tools and no
 guard rules. Careful is the same model plus hard veto rules in
 code that override it. Skeptic is plain code, no AI. A wrong
 stamp tears a hole in the moth's sweater and costs points:
@@ -148,8 +147,8 @@ Box match the page.
 - Traps we wrote, rules tuned on them. Blind run graded:
   code 20, guard 0, raw -8. The 90 proves the rules read
   lines, not that they judge the real world.
-- The live model has run one seeded page twice, not the trap
-  set and not the blind run. Board scores remain rule-based.
+- The live model ran one seeded page twice and also ran the
+  blind traps; known-trap board scores remain rule-based.
 - Box holds featured proof only. The full score recounts from
   the state ledger; `recount.py` cross-checks both.
 - Overnight grading only grades what is checkable that day.

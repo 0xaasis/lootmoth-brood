@@ -170,7 +170,7 @@ def test_readme_pitch_and_honest_model_status():
     assert "run 1" in readme.lower()
     assert "featured ledger: 8 featured offers" in readme
     assert "identical seeded self-match" in readme
-    assert "private until public" in readme
+    assert "The repo is public" in readme
     assert "lootmoth-mother-careful" in readme
     assert "pending" in readme.lower()
     assert "0.85" in readme

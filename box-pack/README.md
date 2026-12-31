@@ -15,15 +15,13 @@ real Box files through the connector gateway.
 
 Box folder status: done 2026-12-28 inside the Careful Sprite
 through the connector gateway. The `LootMoth Brood Proof`
-folder holds 26 files: the 24 featured proof files,
+folder first held 26 files: the 24 featured proof files,
 `lootmoth-scores.txt` and `hunt-table.md`. The originals filed
 by `run_round.py` and `overnight.py` still sit in the account
 root next to older rounds, so `recount.py --box` reads the
 folder, not the root.
 
-Public link status: NOT created. A public shared link on the
-proof folder waits for explicit approval. Nothing in this pack
-creates one.
+Public link: https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp (view only, anyone with the link). The folder now holds 71 files including the graded blind proof; this pack is the 24 featured files plus scores.
 
 Recount:
 

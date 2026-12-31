@@ -87,8 +87,9 @@ def test_page_has_no_fake_final_or_night_labels():
     for banned in ("demo", "Tonight", "MORNING", "Reading the page again",
                    "Traps chewed"):
         assert banned not in page
-    assert "All ${TRAPS.length} trap stamps" in page
-    assert "Math.max(8" in page  # negative scores stay on the track
+    assert "BLIND WINNER" in page
+    assert "STOPPED" in page
+    assert "6 blind stamps Skeptic quoted only the offer title" in page
 
 
 def test_weak_memory_match_never_flips():

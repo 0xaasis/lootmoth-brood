@@ -340,15 +340,15 @@ def main():
     state["box_readback"] = box_readback(state)
     leader = max(state["moths"], key=lambda m: m["score"])
     state["funeral"] = {
-        "status": "preview only, nothing shut down yet",
+        "status": "stopped for real 2026-12-30T21:47:59Z, warm stopped, not destroyed",
         "before": ["lootmoth-mother-greedy",
                    "lootmoth-mother-careful",
                    "lootmoth-mother-skeptic"],
         "after": ["lootmoth-mother-careful"],
         "winner": leader["id"],
-        "note": "The loser Sprites shut down once, after final "
-                "grading, with the Sprite list shown before and "
-                "after. This panel is the capture flow, not the act.",
+        "note": "Greedy was stopped once after final grading, "
+                "with the Sprite list shown before and after "
+                "in the demo capture.",
     }
     (HERE / "state.json").write_text(json.dumps(state, indent=1))
     print("overnight checked", checked_offers,
