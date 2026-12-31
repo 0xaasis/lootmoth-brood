@@ -2,7 +2,9 @@
 
 Run only after blind-stamps.json is published and the trap author reveals
 the answer key. The reveal is checked against the SHA-256 that
-was published before the run. If the hash does not match, this
+was recorded in FREEZE.md before the run; the public repo
+was recreated on 30 Dec, so no public pre-run timestamp survives
+(see FREEZE.md). If the hash does not match, this
 refuses to grade and says so: a key that does not match its seal
 is not graded quietly.
 

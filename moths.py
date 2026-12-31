@@ -1,6 +1,8 @@
 """The three moths. Each reads the same offer lines and stamps it.
 
-A stamp is only allowed with proof: the exact line it is based on.
+A stamp is only allowed with proof: a line quoted from the page.
+On known traps that is the deciding line; on 6 of 10 blind stamps
+Skeptic quoted only the offer title (see README proof-line limit).
 Greedy chases big prizes and skims. Careful wants eligibility in writing.
 Skeptic assumes the page is lying until a line proves otherwise.
 """

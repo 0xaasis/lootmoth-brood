@@ -338,7 +338,7 @@ def main():
     state["morning_brief"] = morning_brief(state, night, now())
     state["box_ai"] = box_ai_test(state)
     state["box_readback"] = box_readback(state)
-    leader = max(state["moths"], key=lambda m: m["score"])
+    # Blind run winner, not the tuned-board leader (that was Careful).
     state["funeral"] = {
         "status": "stopped for real 2026-12-30T21:47:59Z, warm stopped, not destroyed",
         "before": ["lootmoth-mother-greedy",
@@ -346,7 +346,7 @@ def main():
                    "lootmoth-mother-skeptic"],
         "after": ["lootmoth-mother-careful",
                   "lootmoth-mother-skeptic"],
-        "winner": leader["id"],
+        "winner": "skeptic",
         "note": "Greedy was stopped once after final grading, "
                 "with the Sprite list shown before and after "
                 "in the demo capture.",

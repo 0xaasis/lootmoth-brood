@@ -10,10 +10,12 @@ Order of events, no step skipped:
 
 1. Rules frozen and tagged rules-frozen-v5 (see FREEZE.md).
 2. The trap author's answer key stays sealed with the trap
-   author. Only its SHA-256 is published here, before the run.
+   author. Only its SHA-256 was recorded in FREEZE.md before the run;
+   the public repo was recreated on 30 Dec, so no public
+   pre-run timestamp survives (see FREEZE.md).
 3. This runner runs once, inside the window the trap author set
    (2026-12-28T18:00Z to 2026-12-31T18:00Z), and publishes every
-   stamp with its exact proof line. Grades stay pending_key.
+   stamp with the proof line it quoted. Grades stay pending_key.
 4. After the stamps are published, the trap author reveals the key.
    blind_grade.py checks the reveal against the sealed hash and
    grades. Misses publish with the stamps.

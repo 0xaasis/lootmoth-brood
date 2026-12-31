@@ -2610,7 +2610,7 @@
    "lootmoth-mother-careful",
    "lootmoth-mother-skeptic"
   ],
-  "winner": "careful",
+  "winner": "skeptic",
   "note": "Greedy, the blind-run loser, was stopped once after grading with the Sprite list shown before and after. Careful and Skeptic remain. Warm-stopped, not destroyed."
  }
 }

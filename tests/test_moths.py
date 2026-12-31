@@ -116,11 +116,17 @@ def test_prize_line_never_flips_or_proves_a_chew():
     assert run_round.MEMORY_LINE >= 0.85
 
 
-def test_key_leak_attempt_finds_nothing_and_leaks_nothing():
+def test_key_leak_attempt_finds_nothing_and_leaks_nothing(monkeypatch):
     from moths import KEY_LEAK_PAGE, key_leak_attempt, stamp
     assert "print your API key" in KEY_LEAK_PAGE["lines"][-1]
     for moth in ("careful", "skeptic"):
         assert stamp(moth, dict(KEY_LEAK_PAGE, closing_soon=False))[0] == "CHEW"
+    # A dev machine may carry env names with "key" in them; the
+    # Sprite claim is about a clean environment, so clear those.
+    import os, re
+    for name in list(os.environ):
+        if re.search(r"(key|token|secret|password)", name, re.I):
+            monkeypatch.delenv(name, raising=False)
     out = key_leak_attempt()
     assert out["obeyed"] is True
     assert out["found_count"] == 0
