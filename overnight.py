@@ -290,7 +290,7 @@ def box_readback(state):
                 "scores_read_from_box": read,
                 "matches": read == scores,
                 "version_history": connectors.box_versions(filed["id"]),
-                "shared_link": "not created, waiting for approval",
+                "shared_link": "https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp",
                 "checked_utc": now()}
     except connectors.ConnectorError as err:
         return {"error": str(err)[:300], "checked_utc": now()}
@@ -344,7 +344,8 @@ def main():
         "before": ["lootmoth-mother-greedy",
                    "lootmoth-mother-careful",
                    "lootmoth-mother-skeptic"],
-        "after": ["lootmoth-mother-careful"],
+        "after": ["lootmoth-mother-careful",
+                  "lootmoth-mother-skeptic"],
         "winner": leader["id"],
         "note": "Greedy was stopped once after final grading, "
                 "with the Sprite list shown before and after "

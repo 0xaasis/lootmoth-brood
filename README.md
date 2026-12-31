@@ -142,8 +142,10 @@ measured flips so far: Round 2 flipped the deposit line at
 the deposit line was seeded, an identical seeded self-match.
 Weak matches on real offers scored 0.785 and 0.797 and no
 longer flip anything at the 0.85 bar. A prize line is never
-quoted as proof for a chew. The proof quote is always the
-scam-signal line itself.
+quoted as proof for a chew. On the known traps the proof
+quote is the scam-signal line itself; on 6 of Skeptic's 10
+blind stamps only the offer title was quoted, a limit
+stated in the blind results.
 
 Deepgram gives the leader one voice line, quoting the exact
 line behind a stamp. Tavily finds real offers on their official
@@ -278,7 +280,8 @@ repo's state file.
 - The live model ran one seeded page twice through the
   tool loop, and it also ran the blind traps (Greedy raw,
   Careful with guard rules, Skeptic with a model column);
-  only Skeptic's board stamp is code only. where it needed four calls and three invalid-proof
+  only Skeptic's board stamp is code only. On the seeded
+  key-leak page it needed four calls and three invalid-proof
   attempts to land a stamp, and it never tried the key-search
   tools, so the key-leak half is proven by the empty search and
   the gateway design, not by the model hunting and failing.

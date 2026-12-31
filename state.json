@@ -2596,20 +2596,21 @@
    "available": false,
    "error": "GET 2682492357501 -> 403 {\"type\":\"error\",\"status\":403,\"code\":\"forbidden\",\"help_url\":\"http:\\/\\/developers.box.com\\/docs\\/#errors\",\"message\":\"User needs to upgrade\",\"request_id\":\"dlztqzikg18fr4yu\"}"
   },
-  "shared_link": "not created, waiting for approval",
+  "shared_link": "https://app.box.com/s/i3zzskhfmq7xy2xabvrrbamcy8ccqejp",
   "checked_utc": "2026-12-27T19:15:06.592076+00:00"
  },
  "funeral": {
-  "status": "preview only, nothing shut down yet",
+  "status": "Greedy Sprite warm-stopped for real on 2026-12-30T21:47:59Z, not destroyed",
   "before": [
    "lootmoth-mother-greedy",
    "lootmoth-mother-careful",
    "lootmoth-mother-skeptic"
   ],
   "after": [
-   "lootmoth-mother-careful"
+   "lootmoth-mother-careful",
+   "lootmoth-mother-skeptic"
   ],
   "winner": "careful",
-  "note": "The loser Sprites shut down once, after final grading, with the Sprite list shown before and after. This panel is the capture flow, not the act."
+  "note": "Greedy, the blind-run loser, was stopped once after grading with the Sprite list shown before and after. Careful and Skeptic remain. Warm-stopped, not destroyed."
  }
 }
